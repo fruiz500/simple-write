@@ -2,7 +2,7 @@
    Strategy: the app files are stored on the first visit. After that each file is requested from the network first
    (so a changed source is picked up on the next load) and the stored copy is used when the network is missing or slow.
    Bump VERSION when you want the stored set rebuilt from scratch (any change to this file does that too). */
-const VERSION = 'sw-2026-11-22c';
+const VERSION = 'sw-2026-12-02';
 const CACHE = 'simple-write-' + VERSION;
 const FILES = [
   "./",
