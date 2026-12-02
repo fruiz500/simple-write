@@ -65,6 +65,7 @@
       case 'outline': return ui.togglePane('outline');
       case 'comments': return ui.togglePane('comments');
       case 'dark': return toggleDark();
+      case 'spell': return toggleSpell();
       case 'focus': return toggleFocus();
       case 'replace': return SW.dlg.replace();
       default:
@@ -159,6 +160,16 @@
     $('hljs-css').href = on ? 'lib/hljs-github-dark.css' : 'lib/hljs-github.css';
     SW.store.set('sw.dark', on ? '1' : '0');
   }
+  // spell checking (the browser's own): on by default; off removes the underlines in the document and the Markdown view
+  function toggleSpell(force) {
+    const on = force === undefined ? $('doc').spellcheck === false : force;
+    ['doc', 'source'].forEach((id) => {
+      const el = $(id); el.spellcheck = on;
+      if (document.activeElement === el) { el.blur(); el.focus({ preventScroll: true }); }    // makes the browser redraw (or drop) its underlines now
+    });
+    $('ck-spell').classList.toggle('on', on);
+    SW.store.set('sw.spell', on ? '1' : '0');
+  }
   function toggleFocus(force, quiet) {
     const on = force === undefined ? !document.body.classList.contains('focus') : force;
     document.body.classList.toggle('focus', on);
@@ -240,6 +251,7 @@
   SW.layout.start();
   if (SW.store.get('sw.marks') === '1') ed.toggleMarks(true);
   if (SW.store.get('sw.dark') === '1') toggleDark(true);
+  toggleSpell(SW.store.get('sw.spell') !== '0');
   if (SW.store.get('sw.pane.outline') === '1') ui.togglePane('outline', true);
   if (SW.store.get('sw.pane.comments') === '1') ui.togglePane('comments', true);
   ui.viewChanged('doc');
